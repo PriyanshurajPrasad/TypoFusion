@@ -1,0 +1,366 @@
+<!-- <!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Explore a modern dark theme UI with infinite scroll cards">
+    <title>Styling Craft | Modern Dark UI</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            DEFAULT: '#0d1117',
+                            lighter: '#161b22',
+                            lightest: '#21262d',
+                        },
+                        accent: {
+                            blue: '#58a6ff',
+                            purple: '#b392f0',
+                            pink: '#ff7b72',
+                        },
+                        neon: {
+                            blue: '#00f0ff',
+                            purple: '#b026ff',
+                            pink: '#ff2d75'
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                        'gradient-y': 'gradient-y 8s ease infinite',
+                        'gradient-xy': 'gradient-xy 8s ease infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'fade-in-up': 'fadeInUp 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'fadeIn': {
+                            'from': { opacity: '0' },
+                            'to': { opacity: '1' }
+                        },
+                        'fadeInUp': {
+                            'from': { 
+                                opacity: '0',
+                                transform: 'translateY(20px)'
+                            },
+                            'to': { 
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            }
+                        }
+                    }
+                }
+            },
+            variants: {
+                extend: {
+                    opacity: ['disabled'],
+                    cursor: ['disabled'],
+                    backgroundColor: ['disabled'],
+                    textColor: ['disabled'],
+                    ringWidth: ['hover', 'active'],
+                    ringColor: ['hover', 'active'],
+                    ringOpacity: ['hover', 'active'],
+                    scale: ['group-hover'],
+                    translate: ['group-hover'],
+                    animation: ['hover', 'focus'],
+                }
+            },
+            corePlugins: {
+                aspectRatio: false,
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Styling Craft">
+    
+    <!-- Preload critical CSS -->
+    <style>
+        /* Critical CSS */
+        :root {
+            --color-dark: #0d1117;
+            --color-darker: #0a0d12;
+            --color-dark-lighter: #161b22;
+            --color-dark-lightest: #21262d;
+            --color-text: #e6edf3;
+            --color-text-secondary: #8b949e;
+            --color-border: #30363d;
+            --color-primary: #58a6ff;
+            --color-primary-hover: #79c0ff;
+            --color-neon-blue: #00f0ff;
+            --color-neon-purple: #b026ff;
+            --color-neon-pink: #ff2d75;
+            --transition-base: all 0.2s ease-in-out;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Remove focus ring for mouse users, keep for keyboard */
+        :focus:not(:focus-visible) {
+            outline: none;
+            box-shadow: none;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--color-dark-lighter);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-dark text-gray-200 transition-colors duration-200 overflow-x-hidden">
+    <!-- Glow Effects -->
+    <div class="fixed top-0 -right-1/2 w-full h-1/2 bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 rounded-full filter blur-[150px] -z-10"></div>
+    <div class="fixed bottom-0 -left-1/2 w-full h-1/2 bg-gradient-to-r from-neon-purple/20 to-neon-pink/20 rounded-full filter blur-[150px] -z-10"></div>
+    
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-7xl relative">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 relative">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink animate-gradient-xy">
+                    TypoFusion
+                </h1>
+                <p class="text-gray-400 text-lg">Discover and copy beautiful text styles for your projects</p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-200"></div>
+                    <button id="copyAllBtn" class="relative px-6 py-2.5 bg-dark-lighter rounded-lg font-medium hover:bg-dark-lightest transition-colors duration-200 w-full sm:w-auto">
+                        Copy All Styles
+                    </button>
+                </div
+            </div>
+        </header>
+        </div>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-12">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink">
+                    Text Effect Showcase
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Explore a collection of modern text effects. Click "Copy Code" to get the CSS for any effect.
+                </p>
+            </div>
+
+            <div id="cardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Cards will be dynamically inserted here -->
+            </div>
+
+            <div id="loadingIndicator" class="flex justify-center items-center py-12">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-neon-blue"></div>
+                <span class="ml-3 text-gray-400">Loading more effects...</span>
+            </div>
+        </main>
+
+        <!-- Back to top button -->
+        <button id="backToTop" class="fixed bottom-6 right-6 md:right-8 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple shadow-lg flex items-center justify-center text-white opacity-0 invisible transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon-blue">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+            </svg>
+        </button>
+
+        <!-- Style tag for text effects -->
+        <style>
+            /* Text Effects */
+            .gradient-text {
+                background: linear-gradient(90deg, #00f0ff, #b026ff, #ff2d75);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-size: 2.25rem;
+                font-weight: 700;
+            }
+
+            .neon-glow {
+                color: #ff2d75;
+                text-shadow: 0 0 5px #ff2d75, 0 0 15px #ff2d75, 0 0 30px #ff2d75;
+                font-size: 2.25rem;
+                font-weight: 700;
+                animation: neonPulse 1.5s infinite alternate;
+            }
+
+            @keyframes neonPulse {
+                from {
+                    text-shadow: 0 0 5px #ff2d75, 0 0 10px #ff2d75;
+                }
+                to {
+                    text-shadow: 0 0 10px #ff2d75, 0 0 20px #ff2d75, 0 0 40px #ff2d75;
+                }
+            }
+
+            .embossed-text {
+                color: #e5e7eb;
+                text-shadow: 1px 1px 0px #0d1117, 
+                            -1px -1px 0px #0d1117, 
+                            1px -1px 0px #0d1117, 
+                            -1px 1px 0px #0d1117, 
+                            1px 1px 0px #0d1117,
+                            2px 2px 4px rgba(0,0,0,0.5);
+                font-size: 2.25rem;
+                font-weight: 700;
+            }
+
+            .outline-text {
+                color: transparent;
+                -webkit-text-stroke: 2px #00f0ff;
+                font-size: 2.25rem;
+                font-weight: 700;
+                position: relative;
+                display: inline-block;
+                text-shadow: 
+                    -1px -1px 0 #00f0ff,
+                    1px -1px 0 #00f0ff,
+                    -1px 1px 0 #00f0ff,
+                    1px 1px 0 #00f0ff;
+            }
+
+            .outline-text::after {
+                content: attr(data-text);
+                position: absolute;
+                left: 0;
+                top: 0;
+                color: #00f0ff;
+                text-shadow: none;
+                z-index: -1;
+            }
+
+            .animated-gradient {
+                background: linear-gradient(90deg, #00f0ff, #b026ff, #ff2d75, #00f0ff);
+                background-size: 300% auto;
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: gradient 3s linear infinite;
+                font-size: 2.25rem;
+                font-weight: 700;
+            }
+
+            @keyframes gradient {
+                0% { background-position: 0% center; }
+                100% { background-position: 200% center; }
+            }
+
+            /* Card animations */
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .card {
+                animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                opacity: 0;
+            }
+        </style>
+    </div>
+
+    <script src="script-working.js"></script>
+    <script>
+        // Ensure dark theme is always enabled
+        document.documentElement.classList.add('dark');
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => mobileMenu.classList.add('flex'), 10);
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Back to top button
+        if (backToTopButton) {
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+    </script>
+</body>
+</html> -->
